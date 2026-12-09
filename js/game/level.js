@@ -55,6 +55,10 @@ class Level extends Game
         }
         let collect = [
             new Collectibles(50, bottom - 50, 30, 30, 'yellow', Images.collectible),    
+            new Collectibles(1300, bottom - 530, 30, 30, 'yellow', Images.collectible),
+            new Collectibles(3400, bottom - 80, 30, 30, 'yellow', Images.collectible)
+
+
         ];
         for(const c of collect)
         {
@@ -65,6 +69,14 @@ class Level extends Game
             
             new Enemy(440, bottom-150, 75, 90, Images.enemy,200),
             new Enemy(620, bottom-150, 75, 90, Images.enemy,200),
+            new Enemy(0-600, bottom+1, 7000, 1, Images.enemy,0),
+            new Enemy(1520, bottom-260, 75, 90, Images.enemy,100),
+            new Enemy(1820, bottom-460, 75, 90, Images.enemy,200),
+            new Enemy(2220, bottom-460, 75, 90, Images.enemy,200),
+            new Enemy(2620, bottom-460, 75, 90, Images.enemy,200),
+            new Enemy(2920, bottom-260, 75, 90, Images.enemy,200),
+            new Enemy(3170, bottom-260, 75, 90, Images.enemy,200),
+            new Enemy(5100, bottom-210, 135, 150, Images.enemy,400),
             
         ];
         for(const e of enemies)
@@ -73,6 +85,7 @@ class Level extends Game
         }
         
         this.addGameObject(new Checkpoint(1500, bottom-236,130,150,Images.checkpoint));
+        this.addGameObject(new Checkpoint(4700, bottom-586,130,150,Images.checkpoint2));
         this.addGameObject(new EndGoal(5650, bottom-398,200,200,Images.endgoal));
         this.addGameObject(new PlayerUI(10,10));
         this.addGameObject(this.player);
