@@ -31,6 +31,21 @@ class Level extends Game
             new Platform(0, bottom-20, 100, 20, 'brown', Images.tile),
             new Platform(450, bottom-20, 400, 20, 'brown', Images.tile),
             new Platform(0, bottom-200, 400, 20, 'brown', Images.tile),
+            new Platform(-600, bottom+2, 100, 20, 'brown', Images.tile),
+            new Platform(900, bottom-90, 200, 20, 'brown', Images.tile ),
+            new Platform(1300, bottom-100, 400, 20, 'brown', Images.tile ),
+            new Platform(1200, bottom-500, 200, 20, 'brown', Images.tile ),
+            new Platform(1500, bottom-250, 200, 20, 'brown', Images.tile ),
+            new Platform(1800, bottom-400, 300, 20, 'brown', Images.tile ),
+            new Platform(2200, bottom-400, 300, 20, 'brown', Images.tile ),
+            new Platform(2600, bottom-400, 300, 20, 'brown', Images.tile ),
+            new Platform(3000, bottom-250, 600, 20, 'brown', Images.tile ),
+            new Platform(3400, bottom-50, 200, 20, 'brown', Images.tile ),
+            new Platform(3800, bottom-350, 200, 20, 'brown', Images.tile ),
+            new Platform(4200, bottom-450, 200, 20, 'brown', Images.tile ),
+            new Platform(4700, bottom-450, 200, 20, 'brown', Images.tile ),
+            new Platform(5000, bottom-200, 800, 20, 'brown', Images.tile )
+            
             
         ];
         
