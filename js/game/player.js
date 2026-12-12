@@ -30,7 +30,7 @@ class Player extends GameObject
         this.fireCooldown = 0.5;
         this.fireCount = 0;
         this.score = 0;
-
+        this.walkCount = 0;
 
         this.collectableTimer = 0;
     }
@@ -38,6 +38,11 @@ class Player extends GameObject
     update(deltaTime)
     {
         this.fireCount -= deltaTime;
+        this.walkCount += deltaTime;
+        if(this.walkCount >= 0.5)
+        {
+            this.walkCount = 0;
+        }
         let input = this.getComponent(Input);
         let physics = this.getComponent(Physics);
         let renderer = this.getComponent(Renderer);
@@ -48,11 +53,21 @@ class Player extends GameObject
         }
         if(input.isKeyDown("ArrowLeft"))
         {
+            if(this.walkCount <= 0)
+            {
+                let walk = new Audio(AudioFiles.walk);
+                walk.play(); 
+            }
             physics.velocity.x = -200;
             this.direction = 1;
         }
         else if(input.isKeyDown("ArrowRight"))
         {
+            if(this.walkCount <= 0)
+            {
+                let walk = new Audio(AudioFiles.walk);
+                walk.play(); 
+            }
             physics.velocity.x = 200; 
             this.direction = -1;
         }
@@ -62,10 +77,13 @@ class Player extends GameObject
         }
         if(input.isKeyDown("Enter"))
         {
+            
             this.fire();
         }
         if(input.isKeyDown("Space") & this.isOnPlatform)
         {
+            let jump = new Audio(AudioFiles.jump);
+            jump.play(); 
             this.startJump();
         }
         if(this.isJumping)
@@ -94,8 +112,8 @@ class Player extends GameObject
     {
         if(this.fireCount <= 0)
         {
-            //add this to resources - new Audio(Filepath)
-            //AudioFiles.fire.play();
+            let fire = new Audio(AudioFiles.fire);
+            fire.play(); 
             let rend = this.getComponent(Renderer);
             let x = this.x + rend.width/2;
             let y = this.y + rend.height/2;
@@ -113,6 +131,8 @@ class Player extends GameObject
         {
             if(physics.isColliding(c.getComponent(Physics)))
             {
+                let collect = new Audio(AudioFiles.collect);
+                collect.play(); 
                 let ps = new ParticleSystem(c.x,c.y, 'yellow', 20, 1, 0.5);
                 this.game.addGameObject(ps);
                 this.game.removeGameObject(c); 

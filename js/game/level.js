@@ -11,6 +11,7 @@ import Checkpoint from "./checkpoint.js"
 import Button from "./button.js"
 import EndGoal from "./endgoal.js"
 import Background from "./background.js"
+import DeathPlain from "./deathPlain.js"
 
 class Level extends Game
 {
@@ -31,7 +32,6 @@ class Level extends Game
             new Platform(0, bottom-20, 100, 20, 'brown', Images.tile),
             new Platform(450, bottom-20, 400, 20, 'brown', Images.tile),
             new Platform(0, bottom-200, 400, 20, 'brown', Images.tile),
-            new Platform(-600, bottom+2, 100, 20, 'brown', Images.tile),
             new Platform(900, bottom-90, 200, 20, 'brown', Images.tile ),
             new Platform(1300, bottom-100, 400, 20, 'brown', Images.tile ),
             new Platform(1200, bottom-500, 200, 20, 'brown', Images.tile ),
@@ -69,7 +69,6 @@ class Level extends Game
             
             new Enemy(440, bottom-150, 75, 90, Images.enemy,200),
             new Enemy(620, bottom-150, 75, 90, Images.enemy,200),
-            new Enemy(0-600, bottom+1, 7000, 1, Images.enemy,0),
             new Enemy(1520, bottom-260, 75, 90, Images.enemy,100),
             new Enemy(1820, bottom-460, 75, 90, Images.enemy,200),
             new Enemy(2220, bottom-460, 75, 90, Images.enemy,200),
@@ -84,9 +83,10 @@ class Level extends Game
             this.addGameObject(e);
         }
         
-        this.addGameObject(new Checkpoint(1500, bottom-236,130,150,Images.checkpoint));
+        this.addGameObject(new Checkpoint(1350, bottom-236,130,150,Images.checkpoint));
         this.addGameObject(new Checkpoint(4700, bottom-586,130,150,Images.checkpoint2));
         this.addGameObject(new EndGoal(5650, bottom-398,200,200,Images.endgoal));
+        this.addGameObject(new DeathPlain(-200, bottom+2,7000,1));
         this.addGameObject(new PlayerUI(10,10));
         this.addGameObject(this.player);
     }

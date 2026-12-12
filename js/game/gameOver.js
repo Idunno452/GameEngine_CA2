@@ -8,7 +8,7 @@ class GameOver extends Game
     constructor(canvasName)
     {
         super(canvasName);
-        let bg = new Background(0, 0, this.canvas.width, this.canvas.height, Images.background);
+        let bg = new Background(0, 0, this.canvas.width, this.canvas.height, Images.GOBackground);
         this.addGameObject(bg);
         let retry = new Button(700,250,100,30, 'yellow', 'Retry');
         let btMenu = new Button(675,450,150,30, 'yellow', 'Back to Menu');

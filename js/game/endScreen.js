@@ -8,7 +8,7 @@ class EndScreen extends Game
     constructor(canvasName)
     {
         super(canvasName);
-        let bg = new Background(0, 0, this.canvas.width, this.canvas.height, Images.background);
+        let bg = new Background(0, 0, this.canvas.width, this.canvas.height, Images.endBackground);
         this.addGameObject(bg);
         let btMenu = new Button(675,450,150,30, 'yellow', 'Back to Menu');
         this.camera.target = btMenu;
